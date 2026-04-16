@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { LanguageProvider } from '@/lib/LanguageContext';
@@ -28,19 +28,12 @@ import AdminLayout from './components/admin/AdminLayout';
 
 const AuthenticatedApp = () => {
     const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+    const location = useLocation();
+    const isAdminRoute = location.pathname.startsWith('/admin');
 
-    if (isLoadingPublicSettings || isLoadingAuth) {
-        return (
-            <div className="fixed inset-0 flex items-center justify-center bg-[#050505]">
-                <div className="flex items-center gap-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] glow-pulse" />
-                    <span className="text-xs font-mono text-[#F8FAFC]/30 tracking-widest">LOADING...</span>
-                </div>
-            </div>
-        );
-    }
+    const isAuthBootstrapping = isLoadingPublicSettings || isLoadingAuth;
 
-    if (authError) {
+    if (!isAuthBootstrapping && authError && !isAdminRoute) {
         if (authError.type === 'user_not_registered') return <UserNotRegisteredError />;
         if (authError.type === 'auth_required') { navigateToLogin(); return null; }
     }
