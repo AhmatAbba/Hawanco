@@ -1,4 +1,4 @@
-{
+export default {
     "name": "Category",
         "type": "object",
             "properties": {
@@ -23,4 +23,4 @@
     "required": [
         "name"
     ]
-}
+};

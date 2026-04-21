@@ -1,4 +1,4 @@
-{
+export default {
     "name": "Product",
         "type": "object",
             "properties": {
@@ -54,4 +54,4 @@
         "category",
         "price"
     ]
-}
+};

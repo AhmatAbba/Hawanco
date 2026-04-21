@@ -18,6 +18,17 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     const checkAppState = async () => {
+        if (!appParams.appId) {
+            setAuthError({
+                type: 'config_missing',
+                message: 'Missing Base44 configuration',
+            });
+            setIsLoadingPublicSettings(false);
+            setIsLoadingAuth(false);
+            setIsAuthenticated(false);
+            return;
+        }
+
         try {
             setIsLoadingPublicSettings(true);
             setAuthError(null);

@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Upload, X, Loader2, Plus, Image as ImageIcon } from 'lucide-react';
+import { X, Loader2, Image as ImageIcon, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function ProductFormDialog({ open, onClose, product }) {
@@ -29,25 +29,38 @@ export default function ProductFormDialog({ open, onClose, product }) {
     });
     const [uploading, setUploading] = useState(false);
 
+    const [specsList, setSpecsList] = useState([]);
+
     useEffect(() => {
         if (product) {
+            let parsedSpecs = [];
+            if (product.specs) {
+                try {
+                    const parsed = JSON.parse(product.specs);
+                    parsedSpecs = Object.entries(parsed).map(([key, value]) => ({ key, value }));
+                } catch {
+                    parsedSpecs = [{ key: 'Details', value: product.specs }];
+                }
+            }
+            
             setForm({
                 name: product.name || '',
                 category: product.category || '',
                 price: product.price || '',
                 description: product.description || '',
-                specs: product.specs || '',
                 brand: product.brand || '',
                 in_stock: product.in_stock !== false,
                 stock_count: product.stock_count || 0,
                 featured: product.featured || false,
                 images: product.images || [],
             });
+            setSpecsList(parsedSpecs);
         } else {
             setForm({
-                name: '', category: '', price: '', description: '', specs: '',
+                name: '', category: '', price: '', description: '',
                 brand: '', in_stock: true, stock_count: 0, featured: false, images: [],
             });
+            setSpecsList([]);
         }
     }, [product, open]);
 
@@ -92,7 +105,18 @@ export default function ProductFormDialog({ open, onClose, product }) {
             toast.error('Please fill in name, category, and price');
             return;
         }
-        saveMutation.mutate(form);
+
+        const specsObject = {};
+        specsList.forEach(({ key, value }) => {
+            if (key.trim() && value.trim()) {
+                specsObject[key.trim()] = value.trim();
+            }
+        });
+
+        saveMutation.mutate({
+            ...form,
+            specs: JSON.stringify(specsObject)
+        });
     };
 
     return (
@@ -153,12 +177,52 @@ export default function ProductFormDialog({ open, onClose, product }) {
 
                     <div>
                         <Label className="font-mono text-xs text-muted-foreground mb-1.5 block">
-                            Specs (JSON format, e.g. {`{"Voltage":"5V","Watts":"10W"}`})
+                            Specifications
                         </Label>
-                        <Textarea value={form.specs}
-                            onChange={e => setForm(p => ({ ...p, specs: e.target.value }))}
-                            placeholder='{"key": "value"}' rows={2}
-                            className="bg-background border-border/50 font-mono text-sm" />
+                        <div className="space-y-2">
+                            {specsList.map((spec, index) => (
+                                <div key={index} className="flex items-center gap-2">
+                                    <Input 
+                                        placeholder="e.g. Voltage" 
+                                        value={spec.key} 
+                                        onChange={(e) => {
+                                            const newList = [...specsList];
+                                            newList[index].key = e.target.value;
+                                            setSpecsList(newList);
+                                        }}
+                                        className="bg-background border-border/50 font-mono text-sm flex-1" 
+                                    />
+                                    <Input 
+                                        placeholder="e.g. 5V" 
+                                        value={spec.value} 
+                                        onChange={(e) => {
+                                            const newList = [...specsList];
+                                            newList[index].value = e.target.value;
+                                            setSpecsList(newList);
+                                        }}
+                                        className="bg-background border-border/50 font-mono text-sm flex-1" 
+                                    />
+                                    <Button 
+                                        type="button" 
+                                        variant="ghost" 
+                                        size="icon"
+                                        onClick={() => setSpecsList(specsList.filter((_, i) => i !== index))}
+                                        className="shrink-0 text-muted-foreground hover:text-destructive"
+                                    >
+                                        <Trash2 className="w-4 h-4" />
+                                    </Button>
+                                </div>
+                            ))}
+                            <Button 
+                                type="button" 
+                                variant="outline" 
+                                size="sm" 
+                                onClick={() => setSpecsList([...specsList, { key: '', value: '' }])}
+                                className="font-mono text-xs text-muted-foreground border-dashed w-full mt-2"
+                            >
+                                <Plus className="w-3.5 h-3.5 mr-1" /> Add Specification
+                            </Button>
+                        </div>
                     </div>
 
                     <div className="flex items-center gap-6">

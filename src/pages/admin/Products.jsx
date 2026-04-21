@@ -37,28 +37,33 @@ export default function Products() {
     });
 
     return (
-        <div className="min-h-screen bg-[#050505] pt-24 pb-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="min-h-screen bg-white pt-20 pb-20">
+            <div className="max-w-[980px] mx-auto px-4 sm:px-6">
                 {/* Header */}
-                <div className="mb-10">
-                    <div className="text-[9px] font-mono text-[#00F0FF]/50 tracking-[0.3em] uppercase mb-2">{t(language, 'productsPage', 'catalog')}</div>
-                    <h1 className="font-heading font-black text-4xl tracking-[-0.04em]">{t(language, 'productsPage', 'allProducts')}</h1>
+                <div className="mb-10 pt-8 text-center">
+                    <h1 className="font-semibold text-[40px] text-[#1d1d1f] leading-[1.1]" style={{ letterSpacing: '-0.28px' }}>
+                        {t(language, 'productsPage', 'allProducts')}
+                    </h1>
+                    <p className="text-[17px] text-[#1d1d1f]/50 mt-3" style={{ letterSpacing: '-0.374px' }}>
+                        {t(language, 'productsPage', 'catalog')}
+                    </p>
                 </div>
 
                 {/* Filters */}
                 <div className="flex flex-col sm:flex-row gap-3 mb-8">
                     {/* Search */}
                     <div className="relative flex-1">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#F8FAFC]/30" />
+                        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#1d1d1f]/30" />
                         <input
                             type="text"
                             placeholder={t(language, 'productsPage', 'searchPlaceholder')}
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full pl-10 pr-4 py-2.5 bg-[#0A0A0A] border border-[#1E293B] text-sm font-mono text-[#F8FAFC] placeholder-[#F8FAFC]/20 focus:outline-none focus:border-[#00F0FF]/40 focus:bg-[#0D0D0D] transition-all"
+                            className="w-full pl-10 pr-4 py-2.5 bg-[#fafafc] border-[3px] border-[rgba(0,0,0,0.04)] rounded-xl text-sm text-[#1d1d1f] placeholder-[#1d1d1f]/30 focus:outline-none focus:ring-2 focus:ring-[#0071e3] transition-all"
+                            style={{ letterSpacing: '-0.224px' }}
                         />
                         {search && (
-                            <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#F8FAFC]/30 hover:text-[#F8FAFC]">
+                            <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#1d1d1f]/30 hover:text-[#1d1d1f]">
                                 <X className="w-3.5 h-3.5" />
                             </button>
                         )}
@@ -68,16 +73,17 @@ export default function Products() {
                     <select
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
-                        className="px-4 py-2.5 bg-[#0A0A0A] border border-[#1E293B] text-sm font-mono text-[#F8FAFC] focus:outline-none focus:border-[#00F0FF]/40 transition-all appearance-none cursor-pointer"
+                        className="px-4 py-2.5 bg-[#fafafc] border-[3px] border-[rgba(0,0,0,0.04)] rounded-xl text-sm text-[#1d1d1f] focus:outline-none focus:ring-2 focus:ring-[#0071e3] transition-all appearance-none cursor-pointer"
+                        style={{ letterSpacing: '-0.224px' }}
                     >
                         <option value="">{t(language, 'productsPage', 'allCategories')}</option>
                         {categories.map((cat) => (
-                            <option key={cat.id} value={cat.name}>{cat.name.toUpperCase()}</option>
+                            <option key={cat.id} value={cat.name}>{cat.name}</option>
                         ))}
                     </select>
 
                     {/* Stock filter */}
-                    <div className="flex border border-[#1E293B] overflow-hidden">
+                    <div className="flex bg-[#fafafc] border-[3px] border-[rgba(0,0,0,0.04)] rounded-xl overflow-hidden">
                         {[
                             { value: 'all', label: t(language, 'productsPage', 'all') },
                             { value: 'in_stock', label: t(language, 'productsPage', 'inStock') },
@@ -86,10 +92,11 @@ export default function Products() {
                             <button
                                 key={opt.value}
                                 onClick={() => setStockFilter(opt.value)}
-                                className={`px-4 py-2.5 text-[10px] font-mono tracking-widest transition-colors ${stockFilter === opt.value
-                                        ? 'bg-[#00F0FF] text-[#050505] font-bold'
-                                        : 'text-[#F8FAFC]/40 hover:text-[#F8FAFC] hover:bg-[#1E293B]/30'
+                                className={`px-4 py-2.5 text-xs font-medium transition-colors ${stockFilter === opt.value
+                                        ? 'bg-[#0071e3] text-white'
+                                        : 'text-[#1d1d1f]/50 hover:text-[#1d1d1f] hover:bg-black/5'
                                     }`}
+                                style={{ letterSpacing: '-0.12px' }}
                             >
                                 {opt.label}
                             </button>
@@ -99,15 +106,15 @@ export default function Products() {
 
                 {/* Results count */}
                 <div className="flex items-center gap-2 mb-6">
-                    <SlidersHorizontal className="w-3 h-3 text-[#F8FAFC]/20" />
-                    <span className="text-[10px] font-mono text-[#F8FAFC]/30 tracking-widest">
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#1d1d1f]/20" />
+                    <span className="text-xs text-[#1d1d1f]/40" style={{ letterSpacing: '-0.12px' }}>
                         {filtered.length} {t(language, 'productsPage', 'results')}
-                        {selectedCategory && <span> — {selectedCategory.toUpperCase()}</span>}
+                        {selectedCategory && <span> — {selectedCategory}</span>}
                     </span>
                     {(selectedCategory || search || stockFilter !== 'all') && (
                         <button
                             onClick={() => { setSelectedCategory(''); setSearch(''); setStockFilter('all'); }}
-                            className="text-[10px] font-mono text-[#00F0FF]/50 hover:text-[#00F0FF] ml-2"
+                            className="text-xs text-[#0066cc] hover:underline ml-2"
                         >
                             {t(language, 'productsPage', 'clearFilters')}
                         </button>
@@ -116,21 +123,21 @@ export default function Products() {
 
                 {/* Grid */}
                 {loading ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                         {[...Array(8)].map((_, i) => (
-                            <div key={i} className="h-72 bg-[#0A0A0A] border border-[#1E293B] animate-pulse" />
+                            <div key={i} className="h-72 bg-[#f5f5f7] rounded-xl animate-pulse" />
                         ))}
                     </div>
                 ) : filtered.length > 0 ? (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                         {filtered.map((product) => (
                             <ProductCard key={product.id} product={product} />
                         ))}
                     </div>
                 ) : (
                     <div className="py-32 text-center">
-                        <div className="text-4xl font-heading font-black text-[#1E293B] mb-3">{t(language, 'productsPage', 'noResults')}</div>
-                        <p className="text-sm font-mono text-[#F8FAFC]/25">{t(language, 'productsPage', 'noResultsBody')}</p>
+                        <div className="text-4xl font-semibold text-[#1d1d1f]/10 mb-3" style={{ letterSpacing: '-0.28px' }}>{t(language, 'productsPage', 'noResults')}</div>
+                        <p className="text-sm text-[#1d1d1f]/40" style={{ letterSpacing: '-0.224px' }}>{t(language, 'productsPage', 'noResultsBody')}</p>
                     </div>
                 )}
             </div>

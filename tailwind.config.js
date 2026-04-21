@@ -5,8 +5,10 @@ module.exports = {
     theme: {
         extend: {
             fontFamily: {
-                heading: ['"Inter Tight"', 'sans-serif'],
-                mono: ['"JetBrains Mono"', 'monospace'],
+                sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+                display: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+                heading: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                mono: ['"SF Mono"', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
             },
             colors: {
                 background: 'hsl(var(--background))',
@@ -21,14 +23,27 @@ module.exports = {
                 border: 'hsl(var(--border))',
                 input: 'hsl(var(--input))',
                 ring: 'hsl(var(--ring))',
-                cyber: '#00F0FF',
-                obsidian: '#050505',
-                slate: { trace: '#1E293B' },
+                apple: {
+                    blue: '#0071e3',
+                    link: '#0066cc',
+                    'link-dark': '#2997ff',
+                    black: '#1d1d1f',
+                    gray: '#f5f5f7',
+                    'surface-1': '#272729',
+                    'surface-2': '#1d1d1f',
+                },
             },
             borderRadius: {
                 lg: 'var(--radius)',
                 md: 'calc(var(--radius) - 2px)',
                 sm: 'calc(var(--radius) - 4px)',
+                pill: '980px',
+            },
+            letterSpacing: {
+                'apple-tight': '-0.28px',
+                'apple-body': '-0.374px',
+                'apple-caption': '-0.224px',
+                'apple-micro': '-0.12px',
             },
             keyframes: {
                 'accordion-down': { from: { height: '0' }, to: { height: 'var(--radix-accordion-content-height)' } },
