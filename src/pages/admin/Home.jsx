@@ -6,6 +6,7 @@ import { ArrowRight, Zap, Shield, Cpu, ChevronRight } from 'lucide-react';
 import ProductCard from '../../components/products/ProductCard';
 import { useLanguage } from '@/lib/LanguageContext';
 import { t } from '@/lib/i18n';
+import AnoAI from '../../components/ui/animated-shader-background';
 
 export default function Home() {
     const { language } = useLanguage();
@@ -24,6 +25,9 @@ export default function Home() {
         <div>
             {/* Hero — dark section */}
             <section className="section-dark relative min-h-screen flex items-center overflow-hidden">
+                <div className="absolute inset-0 z-0">
+                    <AnoAI />
+                </div>
                 <div className="relative z-10 max-w-[980px] mx-auto px-4 sm:px-6 pt-32 pb-20 text-center">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
