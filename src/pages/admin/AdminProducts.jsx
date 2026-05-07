@@ -5,10 +5,13 @@ import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Plus, Pencil, Trash2, Search } from 'lucide-react';
+import { useLanguage } from '@/lib/LanguageContext';
+import { t } from '@/lib/i18n';
 
 export default function AdminProducts() {
     const queryClient = useQueryClient();
     const [search, setSearch] = useState('');
+    const { language } = useLanguage();
     const { data: products = [] } = useQuery({
         queryKey: ['admin-products'],
         queryFn: () => base44.entities.Product.list('-created_date', 200),
@@ -28,10 +31,10 @@ export default function AdminProducts() {
     return (
         <div className="space-y-5">
             <div className="flex items-center justify-between">
-                <h1 className="font-heading font-black text-3xl tracking-[-0.04em]">PRODUCTS</h1>
+                <h1 className="font-heading font-black text-3xl tracking-[-0.04em]">{t(language, 'admin', 'productsTitle')}</h1>
                 <Link to="/admin/products/new">
                     <Button className="font-mono text-xs bg-[#00F0FF] text-[#050505] hover:bg-[#00F0FF]/90">
-                        <Plus className="w-4 h-4" /> ADD PRODUCT
+                        <Plus className="w-4 h-4" /> {t(language, 'admin', 'addProduct')}
                     </Button>
                 </Link>
             </div>
@@ -41,7 +44,7 @@ export default function AdminProducts() {
                 <Input
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search products..."
+                    placeholder={t(language, 'admin', 'searchProducts')}
                     className="pl-10 bg-[#0A0A0A] border-[#1E293B]"
                 />
             </div>
@@ -50,11 +53,11 @@ export default function AdminProducts() {
                 <table className="w-full text-sm">
                     <thead className="bg-[#0A0A0A]">
                         <tr className="text-left">
-                            <th className="p-3 font-mono text-[10px] text-[#F8FAFC]/50 tracking-widest">NAME</th>
-                            <th className="p-3 font-mono text-[10px] text-[#F8FAFC]/50 tracking-widest">CATEGORY</th>
-                            <th className="p-3 font-mono text-[10px] text-[#F8FAFC]/50 tracking-widest">PRICE</th>
-                            <th className="p-3 font-mono text-[10px] text-[#F8FAFC]/50 tracking-widest">STOCK</th>
-                            <th className="p-3 font-mono text-[10px] text-[#F8FAFC]/50 tracking-widest">ACTIONS</th>
+                            <th className="p-3 font-mono text-[10px] text-[#F8FAFC]/50 tracking-widest">{t(language, 'admin', 'name')}</th>
+                            <th className="p-3 font-mono text-[10px] text-[#F8FAFC]/50 tracking-widest">{t(language, 'admin', 'category')}</th>
+                            <th className="p-3 font-mono text-[10px] text-[#F8FAFC]/50 tracking-widest">{t(language, 'admin', 'price')}</th>
+                            <th className="p-3 font-mono text-[10px] text-[#F8FAFC]/50 tracking-widest">{t(language, 'admin', 'stock')}</th>
+                            <th className="p-3 font-mono text-[10px] text-[#F8FAFC]/50 tracking-widest">{t(language, 'admin', 'actions')}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -63,7 +66,7 @@ export default function AdminProducts() {
                                 <td className="p-3">{product.name}</td>
                                 <td className="p-3 text-[#F8FAFC]/70">{product.category}</td>
                                 <td className="p-3">${product.price?.toFixed?.(2) ?? product.price}</td>
-                                <td className="p-3 text-[#F8FAFC]/70">{product.in_stock ? 'In stock' : 'Out of stock'}</td>
+                                <td className="p-3 text-[#F8FAFC]/70">{product.in_stock ? t(language, 'admin', 'inStock') : t(language, 'admin', 'outOfStock')}</td>
                                 <td className="p-3">
                                     <div className="flex gap-2">
                                         <Link to={`/admin/products/edit/${product.id}`}>
@@ -86,7 +89,7 @@ export default function AdminProducts() {
                         {filtered.length === 0 && (
                             <tr>
                                 <td colSpan={5} className="p-8 text-center text-[#F8FAFC]/30 font-mono text-xs">
-                                    No products found.
+                                    {t(language, 'admin', 'noProducts')}
                                 </td>
                             </tr>
                         )}

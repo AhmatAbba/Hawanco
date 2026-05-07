@@ -4,11 +4,14 @@ import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Plus, Pencil, Trash2 } from 'lucide-react';
 import CategoryFormDialog from '@/components/admin/CategoryFormDialog';
+import { useLanguage } from '@/lib/LanguageContext';
+import { t } from '@/lib/i18n';
 
 export default function AdminCategories() {
     const queryClient = useQueryClient();
     const [open, setOpen] = useState(false);
     const [editingCategory, setEditingCategory] = useState(null);
+    const { language } = useLanguage();
 
     const { data: categories = [] } = useQuery({
         queryKey: ['admin-categories'],
@@ -33,9 +36,9 @@ export default function AdminCategories() {
     return (
         <div className="space-y-5">
             <div className="flex items-center justify-between">
-                <h1 className="font-heading font-black text-3xl tracking-[-0.04em]">CATEGORIES</h1>
+                <h1 className="font-heading font-black text-3xl tracking-[-0.04em]">{t(language, 'admin', 'categoriesTitle')}</h1>
                 <Button onClick={openCreate} className="font-mono text-xs bg-[#00F0FF] text-[#050505] hover:bg-[#00F0FF]/90">
-                    <Plus className="w-4 h-4" /> ADD CATEGORY
+                    <Plus className="w-4 h-4" /> {t(language, 'admin', 'addCategory')}
                 </Button>
             </div>
 
@@ -66,7 +69,7 @@ export default function AdminCategories() {
                 ))}
                 {categories.length === 0 && (
                     <div className="col-span-full text-center py-12 text-[#F8FAFC]/30 font-mono text-xs">
-                        No categories found.
+                        {t(language, 'admin', 'noCategories')}
                     </div>
                 )}
             </div>
