@@ -3,7 +3,7 @@ import { createClient as createBase44Client } from '@base44/sdk';
 import { appParams } from '@/lib/app-params';
 
 // Base44 API base URL – can be overridden by an environment variable
-const API_BASE = import.meta.env.VITE_BASE44_API_URL ?? 'http://localhost:4000/api';
+const API_BASE = import.meta.env.VITE_BASE44_API_URL ?? 'https://base44.app/api';
 
 class EntityClient {
     constructor(endpoint) {
