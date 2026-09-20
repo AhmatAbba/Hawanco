@@ -49,9 +49,20 @@ export default function CategoryFormDialog({ open, onClose, category }) {
         const file = e.target.files?.[0];
         if (!file) return;
         setUploading(true);
-        const { file_url } = await base44.integrations.Core.UploadFile({ file });
-        setForm(prev => ({ ...prev, image: file_url }));
-        setUploading(false);
+        try {
+            const { file_url } = await base44.integrations.Core.UploadFile({ file });
+            if (!file_url) {
+                toast.error('Upload failed: No URL returned from server');
+                setUploading(false);
+                return;
+            }
+            setForm(prev => ({ ...prev, image: file_url }));
+            toast.success('Image uploaded successfully');
+        } catch (err) {
+            toast.error(`Upload failed: ${err.message}`);
+        } finally {
+            setUploading(false);
+        }
     };
 
     const handleSubmit = (e) => {

@@ -86,13 +86,29 @@ export default function ProductFormDialog({ open, onClose, product }) {
         const files = Array.from(e.target.files);
         if (files.length === 0) return;
         setUploading(true);
-        const urls = [];
-        for (const file of files) {
-            const { file_url } = await base44.integrations.Core.UploadFile({ file });
-            urls.push(file_url);
+        try {
+            const urls = [];
+            for (const file of files) {
+                try {
+                    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+                    if (!file_url) {
+                        toast.error(`Upload failed for ${file.name}: No URL returned`);
+                        continue;
+                    }
+                    urls.push(file_url);
+                } catch (err) {
+                    toast.error(`Failed to upload ${file.name}: ${err.message}`);
+                }
+            }
+            if (urls.length > 0) {
+                setForm(prev => ({ ...prev, images: [...prev.images, ...urls] }));
+                toast.success(`${urls.length} image(s) uploaded successfully`);
+            }
+        } catch (err) {
+            toast.error(`Upload error: ${err.message}`);
+        } finally {
+            setUploading(false);
         }
-        setForm(prev => ({ ...prev, images: [...prev.images, ...urls] }));
-        setUploading(false);
     };
 
     const removeImage = (index) => {
