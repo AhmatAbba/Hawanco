@@ -15,7 +15,7 @@ class EntityClient {
 
   async list(sort = '', limit = null) {
     // Build query string if sort/limit provided (for future use)
-    const url = `${API_URL}/${this.endpoint}`;
+    let url = `${API_URL}/${this.endpoint}`;
     const params = new URLSearchParams();
     if (sort) params.append('sort', sort);
     if (limit !== null) params.append('limit', limit.toString());
@@ -62,6 +62,7 @@ class EntityClient {
 
 // Setup Base44 SDK client for file uploads (and potentially other SDK features)
 const base44Client = createBase44Client({
+  serverUrl: API_BASE,
   appId: appParams.appId,
   token: appParams.token,
 });
